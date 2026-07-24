@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluación Interactiva</title>
+<style>
+body{margin:0;font-family:Segoe UI;background:linear-gradient(120deg,#4facfe,#43e97b)}
+header{color:#fff;text-align:center;padding:30px;background:#0004;backdrop-filter:blur(6px)}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+.panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.2);margin:20px 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+input{padding:10px;border-radius:10px;border:1px solid #ccc}
+.progress{height:18px;background:#ddd;border-radius:10px;overflow:hidden}.fill{height:100%;width:0;background:#00b894;transition:.4s}
+.card{border-left:8px solid #3498db;padding:15px;margin:15px 0;border-radius:12px;background:#f8fbff}
+.btn{padding:10px 18px;border:none;border-radius:30px;margin:5px;font-weight:700;cursor:pointer}
+.s{background:#2ecc71}.e{background:#f1c40f}.n{background:#e74c3c;color:#fff}.active{outline:4px solid #333}
+#result{display:none}
+.score{font-size:55px;font-weight:bold;color:#0984e3}
+</style></head><body>
+<header><h1>🌎 Evaluación de las Regiones Naturales del Ecuador</h1><p>Lista de cotejo</p></header>
+<div class=wrap>
+<div class=panel><div class=info><input placeholder="Nombre del estudiante"><input placeholder="Curso"><input placeholder="Docente"><input type=date></div></div>
+<div class=panel><h3>Progreso</h3><div class=progress><div class=fill id=f></div></div><p id=p>0%</p></div>
+<div id=q></div>
+<div class=panel id=result></div>
+</div>
+<script>
+const items=["Reconoce las cuatro regiones.","Identifica Costa, Sierra, Amazonía e Insular.","Ubica las regiones en un mapa.","Describe el clima.","Reconoce flora o fauna.","Diferencia las regiones.","Participa en clase."];
+let r=Array(items.length).fill("");
+const q=document.getElementById("q");
+items.forEach((t,i)=>{let d=document.createElement("div");d.className="panel card";d.innerHTML="<h3>"+(i+1)+". "+t+"</h3>";["Sí","En proceso","No"].forEach((v,j)=>{let b=document.createElement("button");b.className="btn "+["s","e","n"][j];b.textContent=v;b.onclick=()=>{d.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");r[i]=v;upd();};d.appendChild(b)});q.appendChild(d);});
+function upd(){let d=r.filter(x=>x).length;f.style.width=(d/items.length*100)+"%";p.textContent=Math.round(d/items.length*100)+"% completado";
+if(d==items.length){let si=r.filter(x=>x=="Sí").length,ep=r.filter(x=>x=="En proceso").length,no=r.filter(x=>x=="No").length,por=Math.round(si/items.length*100);
+let niv=por>=90?"Excelente":por>=70?"Muy Bueno":por>=50?"Bueno":"Debe reforzar";
+result.style.display="block";result.innerHTML=`<h2>🏆 Resultado Final</h2><div class='score'>${por}%</div>
+<p><b>✅ Sí:</b> ${si} &nbsp; <b>🟡 En proceso:</b> ${ep} &nbsp; <b>❌ No:</b> ${no}</p>
+<h2>${"⭐".repeat(Math.max(1,Math.ceil(por/20)))}</h2><h3>Nivel: ${niv}</h3>
+<button class='btn s' onclick='window.print()'>🖨️ Imprimir Reporte</button>
+<button class='btn' onclick='location.reload()'>🔄 Nueva evaluación</button>`;window.scrollTo(0,document.body.scrollHeight);}
+}
+</script></body></html>
